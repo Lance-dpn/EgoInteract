@@ -5,6 +5,13 @@ from __future__ import annotations
 SERVICE_PROMPT_VERSION = "gpt55_frame_service_prompt_v54_order_setmeal_payment_allergen"
 
 
+def service_prompt_version(prompt_variant: str = "full") -> str:
+    variant = (prompt_variant or "full").strip().lower()
+    if variant == "full":
+        return SERVICE_PROMPT_VERSION
+    return f"{SERVICE_PROMPT_VERSION}_{variant}"
+
+
 SCENARIO_RULES = {
     "retail": [
         "- Use frames for: visible products, shelf positions, pointing order, nearby items, package text, and labels.",
@@ -106,24 +113,122 @@ SCENARIO_RULES = {
 }
 
 
+SANITIZED_REPLACEMENTS = {
+    "- Normalize plain-language allergen wording to official retail DB fields before concluding no match. In particular, check nut/nuts as the same semantic allergen category when the catalog uses one form and the user uses the other.": (
+        "- Normalize plain-language allergen wording to official retail DB fields before concluding no match. Use schema/list evidence to handle lexical variants such as singular/plural or punctuation differences, and validate the chosen field with read-only tools before mutating."
+    ),
+    "- In retail nutritional-characteristic requests, treat natural-language `high oil` or `High Oil` as the official DB enum `high_fat`. Do not call a non-existent `high_oil` enum or refuse the task only because the user wording says high oil.": (
+        "- In retail nutritional-characteristic requests, map natural-language property wording to declared official enum values through schema inspection and read-only validation. Do not refuse solely because the user's wording is not a literal enum string."
+    ),
+    "- In retail, normalize plain-language nutrition tag wording to official enums before calling tools: `high calorie`, `high-calorie`, or `high calories` -> `high_calories`; `low calorie`, `low-calorie`, or `low calories` -> `low_calories`; `gluten-free` or `gluten free` -> `gluten_free`.": (
+        "- In retail, normalize plain-language nutrition tag wording to legal tool enum values before calling tools. Use lexical normalization such as case, hyphen/underscore, and singular/plural variants, then verify with official read-only tools."
+    ),
+    "- A visible drink label such as F, H, T, U, R, or E is an exact visual menu anchor. If an official lookup returns a matching_dishes entry whose key exactly matches that letter case-insensitively, treat that exact letter entry as the canonical target for later facts, mutations, and calculations.": (
+        "- A compact visible drink label or short menu code is an exact visual menu anchor. If an official lookup returns a matching entry whose key exactly matches that visible label case-insensitively, treat that exact entry as the canonical target for later facts, mutations, and calculations."
+    ),
+    "- Do not let substring matches from the same single-letter lookup, such as latte, americano, flat white, affogato, or tiramisu, override the exact visual letter anchor. Use those substring matches only if the exact letter is absent and other visual/menu evidence supports them.": (
+        "- Do not let longer substring matches from the same lookup override an exact compact visual label. Use those longer matches only if the exact label is absent and other visual/menu evidence supports them."
+    ),
+    "- If a single-letter label lookup returns multiple dishes including the exact label, use the exact-label facts for branch decisions and state-changing calls. Do not ask the user to clarify merely because substring matches also appeared.": (
+        "- If a compact-label lookup returns multiple dishes including the exact visible label, use the exact-label facts for branch decisions and state-changing calls. Do not ask the user to clarify merely because substring matches also appeared."
+    ),
+    "- When an exact single-letter drink anchor is the branch predicate and a tag/list lookup returns that exact letter among qualifying dishes, treat the predicate as proven for that letter. Do not drift into the else branch or require evidence for else-branch candidates unless the exact letter is absent from the qualifying set.": (
+        "- When an exact compact drink anchor is the branch predicate and a tag/list lookup returns that exact label among qualifying dishes, treat the predicate as proven for that label. Do not drift into the else branch or require evidence for else-branch candidates unless the exact label is absent from the qualifying set."
+    ),
+    "- The exact single-letter anchor applies to that pointed/located beverage only. If a later branch asks for drinks/options on the menu without restricting to those letter-labeled specials, build the candidate set from the whole relevant drink/menu catalog, including named beverages such as espresso, latte, flat white, teas, and cold brew.": (
+        "- The exact compact-label anchor applies only to that pointed/located beverage. If a later branch asks for broader menu options without restricting to the same visually localized specials, build the candidate set from the whole relevant drink/menu catalog using official list/category tools."
+    ),
+    "- In restaurant5, category names `Cold Brew` and `Espresso` may return only the illustrated letter specials. Do not treat those two category results as the complete drink menu unless the user's visual boundary specifically limits the task to those illustrated letter panels.": (
+        "- Some category/list tools may return a visually localized subset rather than the whole conceptual menu category. Do not treat a localized category result as the complete menu unless the user's visual boundary specifically limits the task to that localized panel or section."
+    ),
+    "- For restaurant food-property filters, distinguish nutritional tags from allergens. If a user asks for a property such as gluten-free, dairy-free, egg-free, nut-free, no gluten, no dairy, no egg, no nuts, or containing/excluding an allergen, and the nutritional-tag lookup returns no candidates, verify the allergen field before concluding no item qualifies. Treat gluten-free as no gluten allergen when the DB has no usable gluten_free tag.": (
+        "- For restaurant food-property filters, distinguish nutritional tags from allergen inclusion/exclusion fields. If one official representation returns no candidates but the user's wording is food-safety or allergen-oriented, verify the other relevant official field before concluding no item qualifies."
+    ),
+    "- Conversely, if the user explicitly asks for a label/tag such as `with a gluten_free label` or `official gluten-free tag`, use the official nutritional tag first, but if that tag lookup is empty and the task appears to be an allergen-safety request, check allergens as fallback evidence before refusing.": (
+        "- Conversely, if the user explicitly asks for an official label/tag, use the declared tag field first; if that lookup is empty and the task appears to be an allergen-safety request, check official allergen fields as fallback evidence before refusing."
+    ),
+    "- For kitchen recipe allergens, normalize plain-language singular/plural aliases to the DB field. In particular, if the user says egg allergen and `find_recipes_by_allergen(\"egg\")` returns empty, retry `eggs` before concluding no recipes qualify.": (
+        "- For kitchen recipe allergens, normalize plain-language wording to declared DB fields using lexical variants such as singular/plural forms. Validate the normalized field with official read-only tools before concluding no recipes qualify."
+    ),
+    "- When the user asks for a highest, lowest, most, fewest, cheapest, largest, or smallest ingredient/recipe by a numeric property, call tools to gather that numeric property for the whole active candidate set, then rank by those values. Do not replace a requested numeric ranking with a broad tag such as high_protein, low_fat, high_fiber, or low_calories unless the user specifically asked for that tag.": (
+        "- When the user asks for a highest, lowest, most, fewest, cheapest, largest, or smallest ingredient/recipe by a numeric property, call tools to gather that numeric property for the whole active candidate set, then rank by those values. Do not replace a requested numeric ranking with a broad categorical tag unless the user specifically asked for that tag."
+    ),
+    "- Kitchen category wording can have semantic aliases. Treat user wording such as staple, staple food, dry goods, pantry grains, or staple/dry goods as compatible with the official `carbs/grains` category when the DB uses that category for ingredients such as flour, rice, oats, pasta, beans, quinoa, or other grain/legume staples. Still use official DB category/location evidence to decide the mapped category.": (
+        "- Kitchen category wording can have semantic aliases. Map user category wording to official ingredient categories only through official category/location evidence, and do not rely on common-sense category guesses."
+    ),
+    "- In order nutritional-tag requests, normalize plain-language wording to official enums before calling tools: `high calorie`, `high-calorie`, or `high calories` -> `high_calories`; `low calorie`, `low-calorie`, or `low calories` -> `low_calories`; `gluten-free` or `gluten free` -> `gluten_free`. If a gluten_free tag lookup is empty or incomplete and the user wording is allergen-safety oriented, verify the allergen field and treat gluten-free as no gluten allergen before concluding no candidate qualifies.": (
+        "- In order nutritional-tag requests, normalize plain-language wording to legal tool enum values before calling tools. If a tag lookup is empty or incomplete and the user wording is allergen-safety oriented, verify the relevant allergen field before concluding no candidate qualifies."
+    ),
+}
+
+
+def scenario_rules_for_variant(scenario: str, prompt_variant: str = "full") -> list[str]:
+    rules = SCENARIO_RULES.get(
+        scenario,
+        ["- Use attached frames for visual evidence and scenario tools for database facts and state changes."],
+    )
+    if (prompt_variant or "full").strip().lower() != "sanitized":
+        return rules
+    return [SANITIZED_REPLACEMENTS.get(rule, rule) for rule in rules]
+
+
 def build_service_agent_prompt(
     *,
     tool_descriptions: str,
     scenario: str,
     scenario_number: int,
     include_scenario_rules: bool = True,
+    prompt_variant: str = "full",
 ) -> str:
     if include_scenario_rules:
-        scenario_rules = SCENARIO_RULES.get(
-            scenario,
-            ["- Use attached frames for visual evidence and scenario tools for database facts and state changes."],
-        )
+        scenario_rules = scenario_rules_for_variant(scenario, prompt_variant)
     else:
         scenario_rules = [
             "- Use attached frames for visual evidence and official tools for database facts and state changes.",
             "- Apply the general tool-use, conditional-branch, candidate-filtering, mutation, and computation rules above without scenario-specific hints.",
         ]
     scenario_rule = "\n".join(scenario_rules)
+    if (prompt_variant or "full").strip().lower() == "sanitized":
+        schema_normalization_rules = """- For enum parameters, preserve the user's precise requested meaning. Do not
+  union broad/specific or singular/plural nutrition/classification values for
+  ranking or mutation unless the user asks for that broader set. Related enum
+  or field variants may be checked only as fallback evidence when the tool
+  schema or read-only results support them.
+- If a lookup/filter/list tool returns an empty result, treat it as evidence
+  that the queried field or spelling may be wrong, not immediate proof that the
+  user-requested item/category has no match. Check the tool schema for enum
+  values, legal field names, and parameter descriptions; then retry with one to
+  three representative distinctive words, canonical enum candidates,
+  singular/plural variants, hyphen/underscore variants, or a relevant
+  candidate-list tool before concluding no candidate exists. Do not repeatedly
+  retry generic words.
+- If a food feature/tag lookup returns empty and the requested feature can also
+  be represented through another official field such as allergen inclusion or
+  exclusion, verify that official field before concluding that no candidate
+  satisfies the feature."""
+    else:
+        schema_normalization_rules = """- For enum parameters, preserve the user's precise requested meaning. Do not
+  union broad/specific or singular/plural nutrition/classification values for
+  ranking or mutation unless the user asks for that broader set. Related enum
+  values may be checked only as fallback evidence; plain-language allergen
+  aliases such as nut/nuts may be treated as one category when needed. In retail,
+  `high oil` is a natural-language synonym for the official nutritional enum
+  `high_fat`, not a separate enum. In retail/order, plain-language
+  `high calorie`, `low calorie`, and `gluten-free` map to official enums
+  `high_calories`, `low_calories`, and `gluten_free` when those are the legal
+  tool values.
+- If a lookup/filter/list tool returns an empty result, treat it as evidence
+  that the queried field or spelling may be wrong, not immediate proof that the
+  user-requested item/category has no match. Check the tool schema for enum
+  values, legal field names, and parameter descriptions; then retry with one to
+  three representative distinctive words, canonical enum aliases, singular/
+  plural variants, or a relevant candidate-list tool before concluding no
+  candidate exists. Do not repeatedly retry generic words.
+- If a food feature/tag lookup returns empty and the requested feature can also
+  be represented as an allergen inclusion or exclusion, verify the allergen
+  field before concluding that no candidate satisfies the feature. Examples:
+  gluten-free may mean no gluten allergen; dairy-free may mean no dairy allergen;
+  egg-free may mean no egg/eggs allergen; nut-free may mean no nut/nuts allergen."""
     return f"""
 # Role
 You are the service-side agent in EgoBench scenario {scenario}{scenario_number}.
@@ -252,28 +357,7 @@ dialogue, attached frames, tool results, and tool catalog.
 - Batch read-only calls when they answer the same current decision point over
   the same active candidate set. A batch is multiple separate call objects in one
   JSON array; it must not aggregate or omit required mutation semantics.
-- For enum parameters, preserve the user's precise requested meaning. Do not
-  union broad/specific or singular/plural nutrition/classification values for
-  ranking or mutation unless the user asks for that broader set. Related enum
-  values may be checked only as fallback evidence; plain-language allergen
-  aliases such as nut/nuts may be treated as one category when needed. In retail,
-  `high oil` is a natural-language synonym for the official nutritional enum
-  `high_fat`, not a separate enum. In retail/order, plain-language
-  `high calorie`, `low calorie`, and `gluten-free` map to official enums
-  `high_calories`, `low_calories`, and `gluten_free` when those are the legal
-  tool values.
-- If a lookup/filter/list tool returns an empty result, treat it as evidence
-  that the queried field or spelling may be wrong, not immediate proof that the
-  user-requested item/category has no match. Check the tool schema for enum
-  values, legal field names, and parameter descriptions; then retry with one to
-  three representative distinctive words, canonical enum aliases, singular/
-  plural variants, or a relevant candidate-list tool before concluding no
-  candidate exists. Do not repeatedly retry generic words.
-- If a food feature/tag lookup returns empty and the requested feature can also
-  be represented as an allergen inclusion or exclusion, verify the allergen
-  field before concluding that no candidate satisfies the feature. Examples:
-  gluten-free may mean no gluten allergen; dairy-free may mean no dairy allergen;
-  egg-free may mean no egg/eggs allergen; nut-free may mean no nut/nuts allergen.
+{schema_normalization_rules}
 - Remove candidates disproven by tool results, preserve user-stated identifiers
   and ordered references, and apply every requested tied mutation supported by
   tool results.

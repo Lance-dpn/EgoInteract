@@ -202,6 +202,111 @@ CORRECTION_SCENARIO_RULES = {
 }
 
 
+CORRECTION_SANITIZED_REPLACEMENTS = [
+    (
+        "- Treat nut/nuts as a plain-language allergen alias when the user wording\n"
+        "  and retail DB field use different singular/plural forms.\n"
+        "- Treat retail natural-language `high oil`/`High Oil` as equivalent to the\n"
+        "  official nutritional_characteristic enum `high_fat`. Approve supported\n"
+        "  `high_fat` tool calls for high-oil wording, and reject refusals that stop\n"
+        "  only because a separate `high_oil` enum does not exist.\n"
+        "- For retail, approve official enum normalization from natural-language\n"
+        "  `high calorie`/`high-calorie` to `high_calories`, `low calorie`/\n"
+        "  `low-calorie` to `low_calories`, and `gluten-free`/`gluten free` to\n"
+        "  `gluten_free`.\n",
+        "- Treat plain-language retail allergen or nutrition-property wording as a\n"
+        "  schema-normalization problem. Approve lexical normalization over declared\n"
+        "  fields or enum values, such as case, hyphen/underscore, singular/plural,\n"
+        "  and close property wording, when it is validated by read-only tools.\n",
+    ),
+    (
+        "  enum semantics: do not merge broad/specific nutrition labels such as\n"
+        "  low_sugar vs sugar_free or low_calorie vs low_calories unless the user asks\n"
+        "  for the broader set. Plain-language allergen aliases such as nut/nuts may\n"
+        "  be treated as one category when inclusion/exclusion semantics require it.\n",
+        "  enum semantics: do not merge broad/specific nutrition labels unless the\n"
+        "  user asks for the broader set. Plain-language allergen variants may be\n"
+        "  treated as one category only when inclusion/exclusion semantics and\n"
+        "  official field evidence require it.\n",
+    ),
+    (
+        "  case-insensitive key for that single-letter label, audit that exact label\n"
+        "  as the canonical target even when substring matches are also returned.\n",
+        "  case-insensitive key for that compact visible label, audit that exact label\n"
+        "  as the canonical target even when substring matches are also returned.\n",
+    ),
+    (
+        "  single-letter label such as F, H, T, U, R, or E also matched longer dish\n"
+        "  names. Reject substitutions to longer names unless visual/menu evidence\n"
+        "  or exact DB results support replacing the letter anchor.\n",
+        "  compact visible label or short menu code also matched longer dish names.\n"
+        "  Reject substitutions to longer names unless visual/menu evidence or exact\n"
+        "  DB results support replacing the compact-label anchor.\n",
+    ),
+    (
+        "- When the branch predicate is a tag/list membership check for an exact\n"
+        "  single-letter drink anchor, treat the predicate as proven if the official\n"
+        "  tag/list result contains that exact letter case-insensitively. Do not\n"
+        "  redirect the service into the else branch or require else-branch candidate\n"
+        "  evidence while the exact letter is present in the qualifying set.\n"
+        "- The exact single-letter anchor governs only the pointed/located drink.\n",
+        "- When the branch predicate is a tag/list membership check for an exact\n"
+        "  compact-label drink anchor, treat the predicate as proven if the official\n"
+        "  tag/list result contains that exact label case-insensitively. Do not\n"
+        "  redirect the service into the else branch or require else-branch candidate\n"
+        "  evidence while the exact label is present in the qualifying set.\n"
+        "- The exact compact-label anchor governs only the pointed/located drink.\n",
+    ),
+    (
+        "- For food-property filters, distinguish nutrition tags from allergens. If\n"
+        "  a property such as gluten-free, dairy-free, egg-free, nut-free, no\n"
+        "  gluten, no dairy, no egg, no nuts, or containing/excluding an allergen\n"
+        "  has an empty tag/nutrition lookup, require an allergen-field check before\n"
+        "  accepting no-match branches or mutations that depend on that property.",
+        "- For food-property filters, distinguish nutrition tags from allergen\n"
+        "  inclusion/exclusion fields. If one official representation is empty but\n"
+        "  the user wording is food-safety or allergen-oriented, require the relevant\n"
+        "  official fallback field before accepting no-match branches or mutations.",
+    ),
+    (
+        "- Treat staple, staple food, dry goods, pantry grains, and staple/dry-goods\n"
+        "  wording as compatible with the official carbs/grains category when DB\n"
+        "  evidence places ingredients such as flour, rice, oats, pasta, beans, or\n"
+        "  quinoa in that category. The alias does not remove the requirement for\n"
+        "  official category/location evidence.\n"
+        "- Treat kitchen allergen singular/plural wording as aliases when the DB\n"
+        "  uses a different form. For example, an empty `egg` allergen lookup should\n"
+        "  be retried as `eggs` before accepting that no recipe qualifies.",
+        "- Treat user ingredient-category and allergen wording as schema-normalization\n"
+        "  problems, but require official category/location or allergen evidence.\n"
+        "  Lexical variants such as singular/plural forms may be checked with\n"
+        "  read-only tools before accepting that no recipe or ingredient qualifies.",
+    ),
+    (
+        "- For order food-property filters, approve `gluten-free`/`gluten free` as\n"
+        "  the official `gluten_free` tag when available, but if that tag lookup is\n"
+        "  empty or incomplete and the wording is allergen-safety oriented, require\n"
+        "  allergen-field evidence and treat gluten-free as excluding gluten.\n",
+        "- For order food-property filters, approve schema-validated normalization\n"
+        "  from natural-language property wording to legal official tags when\n"
+        "  available. If a tag lookup is empty or incomplete and the wording is\n"
+        "  allergen-safety oriented, require relevant allergen-field evidence.\n",
+    ),
+]
+
+
+def correction_rules_for_variant(scenario: str, prompt_variant: str = "full") -> str:
+    rule = CORRECTION_SCENARIO_RULES.get(
+        scenario,
+        "- Use the official tools to audit tool schemas, database facts, branch logic, calculations, and state changes. Do not audit visual recognition.",
+    )
+    if (prompt_variant or "full").strip().lower() != "sanitized":
+        return rule
+    for old, new in CORRECTION_SANITIZED_REPLACEMENTS:
+        rule = rule.replace(old, new)
+    return rule
+
+
 CORRECTION_SYSTEM_PROMPT_TEMPLATE = """
 You are a correction agent that performs a preflight audit of the service
 agent's next output before it is executed or shown to the user.
@@ -323,12 +428,10 @@ def build_correction_system_prompt(
     scenario: str,
     scenario_number: int,
     include_scenario_rules: bool = True,
+    prompt_variant: str = "full",
 ) -> str:
     if include_scenario_rules:
-        scenario_rule = CORRECTION_SCENARIO_RULES.get(
-            scenario,
-            "- Use the official tools to audit tool schemas, database facts, branch logic, calculations, and state changes. Do not audit visual recognition.",
-        )
+        scenario_rule = correction_rules_for_variant(scenario, prompt_variant)
     else:
         scenario_rule = (
             "- Use the official tools to audit tool schemas, database facts, branch logic, calculations, and state changes. "
@@ -913,6 +1016,7 @@ def build_audit_context(
     max_tool_log_entries: int,
     max_tool_result_chars: int,
     max_audit_context_chars: int,
+    prompt_variant: str = "full",
 ) -> str:
     _ = max_tool_log_entries
     _ = max_tool_result_chars
@@ -957,11 +1061,18 @@ def build_audit_context(
         "Audit the proposed output only; do not solve the task or require global enumeration unless the user asked globally.",
     ]
     if scenario == "retail":
-        important_constraints.extend(
-            [
-                "Retail aliases from the scenario rules are allowed when directly relevant: high oil/high_fat, nut/nuts, high_calories/low_calories/gluten_free.",
-            ]
-        )
+        if (prompt_variant or "full").strip().lower() == "sanitized":
+            important_constraints.extend(
+                [
+                    "Retail schema-normalization variants from the scenario rules are allowed when directly relevant, but they must be validated by declared tool fields or read-only results.",
+                ]
+            )
+        else:
+            important_constraints.extend(
+                [
+                    "Retail aliases from the scenario rules are allowed when directly relevant: high oil/high_fat, nut/nuts, high_calories/low_calories/gluten_free.",
+                ]
+            )
     elif scenario == "order":
         important_constraints.extend(
             [

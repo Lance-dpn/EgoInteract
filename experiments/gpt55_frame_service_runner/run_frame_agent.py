@@ -75,6 +75,7 @@ from experiments.gpt55_frame_service_runner.openai_responses_client import (  # 
 from experiments.gpt55_frame_service_runner.prompts import (  # noqa: E402
     SERVICE_PROMPT_VERSION,
     build_service_agent_prompt,
+    service_prompt_version,
 )
 from experiments.gpt55_frame_service_runner.tool_call_correction import (  # noqa: E402
     ChatCompletionsCorrectionClient,
@@ -896,6 +897,7 @@ def run_simulation(input_path: str, tool_info_path: str, output_path: str, args:
         scenario=args.scenario,
         scenario_number=args.scenario_number,
         include_scenario_rules=not args.disable_scenario_prompt,
+        prompt_variant=args.prompt_variant,
     )
     correction_log_file = PROJECT_ROOT / correction_log_path(output_path)
     if args.enable_correction_agent:
@@ -971,7 +973,9 @@ def run_simulation(input_path: str, tool_info_path: str, output_path: str, args:
             "user_response_time_seconds": 0.0,
             "agent_response_time_seconds": 0.0,
             "start_time": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(start_time)),
-            "service_prompt_version": SERVICE_PROMPT_VERSION,
+            "service_prompt_version": service_prompt_version(args.prompt_variant),
+            "service_prompt_base_version": SERVICE_PROMPT_VERSION,
+            "prompt_variant": args.prompt_variant,
             "user_model_config": {
                 "model": args.user_model_name,
                 "temperature": args.user_temperature,
@@ -1026,6 +1030,7 @@ def run_simulation(input_path: str, tool_info_path: str, output_path: str, args:
             scenario=args.scenario,
             scenario_number=args.scenario_number,
             include_scenario_rules=not args.disable_scenario_prompt,
+            prompt_variant=args.prompt_variant,
         )
         service_history: list[dict[str, str]] = []
         rounds_count = 0
@@ -1228,6 +1233,7 @@ def run_simulation(input_path: str, tool_info_path: str, output_path: str, args:
                         max_tool_log_entries=args.correction_max_tool_log_entries,
                         max_tool_result_chars=args.correction_max_tool_result_chars,
                         max_audit_context_chars=args.correction_max_audit_context_chars,
+                        prompt_variant=args.prompt_variant,
                     )
                     try:
                         decision = review_with_agent(
@@ -1268,6 +1274,7 @@ def run_simulation(input_path: str, tool_info_path: str, output_path: str, args:
                         max_tool_log_entries=args.correction_max_tool_log_entries,
                         max_tool_result_chars=args.correction_max_tool_result_chars,
                         max_audit_context_chars=args.correction_max_audit_context_chars,
+                        prompt_variant=args.prompt_variant,
                     )
                     try:
                         decision = review_with_agent(
@@ -1891,6 +1898,12 @@ def parse_args() -> argparse.Namespace:
         help=(
             "Ablation flag: remove scenario-specific service and correction rules while keeping the generic prompts."
         ),
+    )
+    parser.add_argument(
+        "--prompt_variant",
+        choices=["full", "sanitized"],
+        default="full",
+        help="Scenario prompt variant. 'sanitized' generalizes concrete DB/schema examples while keeping scenario rules.",
     )
     parser.add_argument(
         "--correction_api_type",
