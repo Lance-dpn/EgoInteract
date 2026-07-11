@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "official_context": {
+    "repository": "https://github.com/ego-link/egolink2026.git",
+    "commit": "2036ce572336cbf0dc0163f6c003f3973d1fa32f",
+    "evaluator": "code/track2/EgoBench/analysis_scripts/evaluate_interaction_test.py",
+    "gt_directory": "code/track2/EgoBench/scenarios/test_GT",
+    "selected_task_count": 96
+  },
+  "runtime": {
+    "service_model": "GPT-5.5",
+    "user_model": "GPT-5.5",
+    "correction_model": "GPT-5.5",
+    "correction_enabled": true,
+    "frame_fps": {
+      "retail6": 1.0,
+      "retail10": 0.5,
+      "kitchen4": 0.5,
+      "restaurant5": 1.0,
+      "order2": 2.0
+    }
+  },
+  "experiments": {
+    "full_clean": {
+      "run_id": "20260708-rebuttal-clean-final-182955",
+      "prompt_variant": "full",
+      "logical_repeats": 1,
+      "task_records": 96,
+      "result_files": 5,
+      "log_files": 5,
+      "task_replacement": false,
+      "results": "results/final_evaluation/full_clean",
+      "logs": "logs/final_evaluation/full_clean"
+    },
+    "sanitized_clean": {
+      "run_id": "20260708-rebuttal-sanitized-final-210913",
+      "prompt_variant": "sanitized",
+      "logical_repeats": 1,
+      "task_records": 96,
+      "result_files": 5,
+      "log_files": 5,
+      "task_replacement": false,
+      "results": "results/final_evaluation/sanitized_clean",
+      "logs": "logs/final_evaluation/sanitized_clean"
+    },
+    "full_repeat5": {
+      "run_id": "20260709-rebuttal-full-repeat5-102202",
+      "prompt_variant": "full",
+      "logical_repeats": 5,
+      "task_records": 480,
+      "result_files": 25,
+      "log_files": 25,
+      "task_replacement": false,
+      "results": "results/final_evaluation/full_repeat5",
+      "logs": "logs/final_evaluation/full_repeat5"
+    },
+    "sanitized_repeat5": {
+      "run_id": "20260709-rebuttal-sanitized-repeat5-003632",
+      "prompt_variant": "sanitized",
+      "logical_repeats": 5,
+      "task_records": 480,
+      "result_files": 25,
+      "log_files": 25,
+      "task_replacement": false,
+      "results": "results/final_evaluation/sanitized_repeat5",
+      "logs": "logs/final_evaluation/sanitized_repeat5"
+    }
+  },
+  "resume_rule": {
+    "completed_tasks_are_skipped": true,
+    "interrupted_or_errored_tasks_may_resume": true,
+    "uses_ground_truth_or_score": false
+  },
+  "time_semantics": {
+    "log_timezone": "Asia/Shanghai",
+    "filesystem_mtime_is_evidence": false
+  },
+  "release_scope": {
+    "includes": [
+      "necessary code and launch scripts",
+      "results/final_evaluation",
+      "logs/final_evaluation",
+      "docs/reproducibility"
+    ],
+    "generated_evaluation_outputs_committed": false
+  }
+}

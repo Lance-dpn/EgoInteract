@@ -91,6 +91,31 @@ tail -f experiments/gpt55_frame_service_runner/cache/run_logs/example-kitchen2-r
 The runner itself prints to stdout only. Log files are created by `tee`, not by
 the runner.
 
+## Official Final Evaluation Launchers
+
+The frozen final-task launchers use the official selected-task list, fixed
+scenario frame rates, correction enabled, and one prompt variant for an entire
+run:
+
+```bash
+bash experiments/gpt55_frame_service_runner/launchers/run_full_clean.sh
+bash experiments/gpt55_frame_service_runner/launchers/run_sanitized_clean.sh
+bash experiments/gpt55_frame_service_runner/launchers/run_full_repeat5.sh
+bash experiments/gpt55_frame_service_runner/launchers/run_sanitized_repeat5.sh
+```
+
+The repeat launcher creates five tmux windows. Each window runs all five scene
+instances in the same order and resumes only through the runner's fixed
+checkpoint rule. A task is complete only when its checkpoint record has a
+`task_id` and no `error`; errored records are eligible to run again and replace
+the prior record under the same task ID.
+
+Released raw logs preserve historical launcher metadata. In particular, the
+sanitized clean logs may retain the legacy header `variant=full_clean`; the
+`prompt_variant=sanitized` header and service prompt version are authoritative.
+Older full-clean JSON records may omit `prompt_variant`, and log-footer `Task N`
+labels are sorted result-array positions rather than guaranteed benchmark IDs.
+
 ## Important Options
 
 - `--scenario retail|kitchen|restaurant|order`: scenario family.
