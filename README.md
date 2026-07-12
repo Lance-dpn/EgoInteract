@@ -74,6 +74,23 @@ Ablation summary:
   <em>Fig. 5. Per-scenario joint success under full and ablated systems.</em>
 </p>
 
+## Controlled Reproducibility Evidence
+
+The official challenge score above is the organizer-evaluated submission. For
+the rebuttal-stage reproducibility audit, we additionally released two complete
+96-task clean runs with one fixed prompt variant per run and no task-level
+replacement:
+
+| Controlled run | Joint | Tool | Result | Official Micro |
+|---|---:|---:|---:|---:|
+| Frozen Full | 83/96 (86.46%) | 83/96 (86.46%) | 84/96 (87.50%) | 90.49% |
+| Sanitized | 77/96 (80.21%) | 77/96 (80.21%) | 81/96 (84.38%) | 86.62% |
+
+The release also includes five logical repeats for both prompt variants. See
+the [reproducibility guide](docs/reproducibility/README.md),
+[compact evaluation summary](evaluation/final_evaluation/comparison.md), raw
+[results](results/final_evaluation/), and execution [logs](logs/final_evaluation/).
+
 ## Repository Layout
 
 ```text
@@ -91,12 +108,14 @@ scenarios/final/                   # official scenario JSON files
 scenarios/test_GT/                 # selected local GT files for final-task checks
 tools/                             # official scenario DBs and tools
 fig/                               # README figures copied from the paper workspace
-MM2026_Egolink/                    # ACM MM technical-report source and figures
+evaluation/final_evaluation/       # compact official-GT-aligned reports
+results/final_evaluation/          # released raw result JSONs
+logs/final_evaluation/             # released execution logs
 ```
 
-Raw logs, local result directories, videos, frame caches, submission zip files,
-and older draft workspaces are intentionally kept out of Git. The final ACM MM
-paper workspace is retained under `MM2026_Egolink/` for transparency.
+The final-evaluation logs and result JSONs listed above are committed as
+rebuttal evidence. Other runtime result directories, videos, frame caches,
+submission archives, and draft workspaces remain local-only.
 
 ## Environment
 
@@ -180,6 +199,13 @@ The runner supports the paper ablations:
 
 ## Evaluation
 
+For the released clean and repeat-5 evidence, use the frozen official checkout
+and alignment wrapper documented in the
+[reproducibility guide](docs/reproducibility/README.md). Compact reports are
+published under `evaluation/final_evaluation/`.
+
+The commands below are retained for local development/debugging only.
+
 Evaluate a generated result directory with the local evaluator. The evaluator
 expects result files under `results/<model_name>/` and writes reports to
 `eval_result/<model_name>/`:
@@ -212,7 +238,9 @@ The service agent must not read `scenarios/final/*.json`, GT annotations, audit 
 Keep the repository lightweight. The following are local-only:
 
 - `.env`, API keys, and credentials
-- `results/`, `eval_result/`, logs, caches, videos, and frame dumps
+- runtime outputs outside the released `results/final_evaluation/` and
+  `logs/final_evaluation/` evidence directories
+- `eval_result/`, caches, videos, and frame dumps
 
 
 ## Citation

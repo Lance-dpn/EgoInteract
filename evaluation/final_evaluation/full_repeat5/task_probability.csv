@@ -1,0 +1,97 @@
+scene,task_id,joint_successes,tool_successes,result_successes,runs,failed_reps
+retail6,1,5,5,5,5,
+retail6,2,5,5,5,5,
+retail6,3,5,5,5,5,
+retail6,4,5,5,5,5,
+retail6,5,5,5,5,5,
+retail6,7,5,5,5,5,
+retail6,8,3,3,5,5,rep01 rep04
+retail6,9,5,5,5,5,
+retail6,11,3,3,3,5,rep02 rep05
+retail6,12,5,5,5,5,
+retail6,13,5,5,5,5,
+retail6,15,4,4,4,5,rep04
+retail6,16,5,5,5,5,
+retail6,17,5,5,5,5,
+retail6,18,5,5,5,5,
+retail6,19,5,5,5,5,
+retail6,20,5,5,5,5,
+retail6,21,5,5,5,5,
+retail6,22,3,3,3,5,rep03 rep05
+retail6,23,4,4,4,5,rep03
+retail10,1,0,0,0,5,rep01 rep02 rep03 rep04 rep05
+retail10,2,5,5,5,5,
+retail10,3,4,4,5,5,rep03
+retail10,4,0,0,0,5,rep01 rep02 rep03 rep04 rep05
+retail10,6,5,5,5,5,
+retail10,7,5,5,5,5,
+retail10,8,5,5,5,5,
+retail10,9,3,3,3,5,rep01 rep04
+retail10,10,4,4,4,5,rep03
+retail10,11,1,1,1,5,rep01 rep03 rep04 rep05
+retail10,13,4,5,4,5,rep05
+retail10,14,3,3,3,5,rep02 rep03
+retail10,15,4,4,4,5,rep02
+retail10,16,5,5,5,5,
+retail10,17,5,5,5,5,
+retail10,19,4,4,5,5,rep03
+retail10,20,5,5,5,5,
+retail10,21,5,5,5,5,
+retail10,22,5,5,5,5,
+retail10,23,4,4,5,5,rep02
+kitchen4,1,5,5,5,5,
+kitchen4,2,5,5,5,5,
+kitchen4,3,5,5,5,5,
+kitchen4,4,0,0,5,5,rep01 rep02 rep03 rep04 rep05
+kitchen4,5,5,5,5,5,
+kitchen4,6,2,2,2,5,rep01 rep02 rep03
+kitchen4,7,5,5,5,5,
+kitchen4,8,5,5,5,5,
+kitchen4,10,5,5,5,5,
+kitchen4,12,4,4,4,5,rep04
+kitchen4,13,4,4,4,5,rep05
+kitchen4,14,5,5,5,5,
+kitchen4,15,5,5,5,5,
+kitchen4,16,5,5,5,5,
+kitchen4,17,5,5,5,5,
+kitchen4,18,4,4,5,5,rep04
+kitchen4,19,5,5,5,5,
+kitchen4,20,5,5,5,5,
+restaurant5,1,4,4,4,5,rep03
+restaurant5,2,5,5,5,5,
+restaurant5,3,5,5,5,5,
+restaurant5,4,5,5,5,5,
+restaurant5,5,5,5,5,5,
+restaurant5,6,5,5,5,5,
+restaurant5,7,4,4,5,5,rep04
+restaurant5,8,5,5,5,5,
+restaurant5,9,5,5,5,5,
+restaurant5,10,5,5,5,5,
+restaurant5,11,5,5,5,5,
+restaurant5,12,4,4,5,5,rep01
+restaurant5,13,5,5,5,5,
+restaurant5,15,4,4,4,5,rep01
+restaurant5,16,5,5,5,5,
+restaurant5,17,5,5,5,5,
+restaurant5,18,0,0,0,5,rep01 rep02 rep03 rep04 rep05
+restaurant5,20,3,3,3,5,rep01 rep02
+order2,1,5,5,5,5,
+order2,2,5,5,5,5,
+order2,3,4,4,4,5,rep02
+order2,5,1,1,1,5,rep01 rep02 rep03 rep05
+order2,7,5,5,5,5,
+order2,8,5,5,5,5,
+order2,11,5,5,5,5,
+order2,12,0,0,0,5,rep01 rep02 rep03 rep04 rep05
+order2,13,2,2,2,5,rep01 rep02 rep05
+order2,15,5,5,5,5,
+order2,16,0,0,3,5,rep01 rep02 rep03 rep04 rep05
+order2,19,0,0,0,5,rep01 rep02 rep03 rep04 rep05
+order2,20,0,0,0,5,rep01 rep02 rep03 rep04 rep05
+order2,21,4,4,4,5,rep01
+order2,22,5,5,5,5,
+order2,23,5,5,5,5,
+order2,24,2,2,2,5,rep02 rep04 rep05
+order2,26,5,5,5,5,
+order2,27,4,4,4,5,rep01
+order2,28,4,4,5,5,rep02
