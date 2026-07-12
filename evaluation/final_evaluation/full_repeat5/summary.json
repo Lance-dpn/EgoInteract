@@ -1,0 +1,499 @@
+{
+  "run_id": "20260709-rebuttal-full-repeat5-102202",
+  "prompt_variant": "full",
+  "repeat5": true,
+  "selected_source": "ego-link/egolink2026@2036ce572336cbf0dc0163f6c003f3973d1fa32f:code/track2/EgoBench/analysis_scripts/evaluate_interaction_test.py",
+  "selected_task_source": "official-evaluator-verified-against-frozen-final",
+  "selected_task_total": 96,
+  "gt_dir": "ego-link/egolink2026@2036ce572336cbf0dc0163f6c003f3973d1fa32f:code/track2/EgoBench/scenarios/test_GT",
+  "result_root": "results/final_evaluation/full_repeat5",
+  "output_dir": "evaluation/final_evaluation/full_repeat5",
+  "reps": {
+    "rep01": {
+      "retail6": {
+        "tasks": 20,
+        "tool_success": 19,
+        "result_success": 20,
+        "joint_success": 19,
+        "correct_calls": 51,
+        "gt_calls": 52,
+        "micro_accuracy": 0.9807692307692307,
+        "failed_task_ids": [
+          8
+        ]
+      },
+      "retail10": {
+        "tasks": 20,
+        "tool_success": 16,
+        "result_success": 16,
+        "joint_success": 16,
+        "correct_calls": 72,
+        "gt_calls": 81,
+        "micro_accuracy": 0.8888888888888888,
+        "failed_task_ids": [
+          1,
+          4,
+          9,
+          11
+        ]
+      },
+      "kitchen4": {
+        "tasks": 18,
+        "tool_success": 16,
+        "result_success": 17,
+        "joint_success": 16,
+        "correct_calls": 57,
+        "gt_calls": 63,
+        "micro_accuracy": 0.9047619047619048,
+        "failed_task_ids": [
+          4,
+          6
+        ]
+      },
+      "restaurant5": {
+        "tasks": 18,
+        "tool_success": 14,
+        "result_success": 15,
+        "joint_success": 14,
+        "correct_calls": 55,
+        "gt_calls": 60,
+        "micro_accuracy": 0.9166666666666666,
+        "failed_task_ids": [
+          12,
+          15,
+          18,
+          20
+        ]
+      },
+      "order2": {
+        "tasks": 20,
+        "tool_success": 12,
+        "result_success": 13,
+        "joint_success": 12,
+        "correct_calls": 69,
+        "gt_calls": 92,
+        "micro_accuracy": 0.75,
+        "failed_task_ids": [
+          5,
+          12,
+          13,
+          16,
+          19,
+          20,
+          21,
+          27
+        ]
+      }
+    },
+    "rep02": {
+      "retail6": {
+        "tasks": 20,
+        "tool_success": 19,
+        "result_success": 19,
+        "joint_success": 19,
+        "correct_calls": 48,
+        "gt_calls": 52,
+        "micro_accuracy": 0.9230769230769231,
+        "failed_task_ids": [
+          11
+        ]
+      },
+      "retail10": {
+        "tasks": 20,
+        "tool_success": 15,
+        "result_success": 16,
+        "joint_success": 15,
+        "correct_calls": 70,
+        "gt_calls": 81,
+        "micro_accuracy": 0.8641975308641975,
+        "failed_task_ids": [
+          1,
+          4,
+          14,
+          15,
+          23
+        ]
+      },
+      "kitchen4": {
+        "tasks": 18,
+        "tool_success": 16,
+        "result_success": 17,
+        "joint_success": 16,
+        "correct_calls": 58,
+        "gt_calls": 63,
+        "micro_accuracy": 0.9206349206349206,
+        "failed_task_ids": [
+          4,
+          6
+        ]
+      },
+      "restaurant5": {
+        "tasks": 18,
+        "tool_success": 16,
+        "result_success": 16,
+        "joint_success": 16,
+        "correct_calls": 57,
+        "gt_calls": 60,
+        "micro_accuracy": 0.95,
+        "failed_task_ids": [
+          18,
+          20
+        ]
+      },
+      "order2": {
+        "tasks": 20,
+        "tool_success": 11,
+        "result_success": 13,
+        "joint_success": 11,
+        "correct_calls": 66,
+        "gt_calls": 92,
+        "micro_accuracy": 0.717391304347826,
+        "failed_task_ids": [
+          3,
+          5,
+          12,
+          13,
+          16,
+          19,
+          20,
+          24,
+          28
+        ]
+      }
+    },
+    "rep03": {
+      "retail6": {
+        "tasks": 20,
+        "tool_success": 18,
+        "result_success": 18,
+        "joint_success": 18,
+        "correct_calls": 50,
+        "gt_calls": 52,
+        "micro_accuracy": 0.9615384615384616,
+        "failed_task_ids": [
+          22,
+          23
+        ]
+      },
+      "retail10": {
+        "tasks": 20,
+        "tool_success": 13,
+        "result_success": 15,
+        "joint_success": 13,
+        "correct_calls": 68,
+        "gt_calls": 81,
+        "micro_accuracy": 0.8395061728395061,
+        "failed_task_ids": [
+          1,
+          3,
+          4,
+          10,
+          11,
+          14,
+          19
+        ]
+      },
+      "kitchen4": {
+        "tasks": 18,
+        "tool_success": 16,
+        "result_success": 17,
+        "joint_success": 16,
+        "correct_calls": 58,
+        "gt_calls": 63,
+        "micro_accuracy": 0.9206349206349206,
+        "failed_task_ids": [
+          4,
+          6
+        ]
+      },
+      "restaurant5": {
+        "tasks": 18,
+        "tool_success": 16,
+        "result_success": 16,
+        "joint_success": 16,
+        "correct_calls": 58,
+        "gt_calls": 60,
+        "micro_accuracy": 0.9666666666666667,
+        "failed_task_ids": [
+          1,
+          18
+        ]
+      },
+      "order2": {
+        "tasks": 20,
+        "tool_success": 15,
+        "result_success": 15,
+        "joint_success": 15,
+        "correct_calls": 79,
+        "gt_calls": 92,
+        "micro_accuracy": 0.8586956521739131,
+        "failed_task_ids": [
+          5,
+          12,
+          16,
+          19,
+          20
+        ]
+      }
+    },
+    "rep04": {
+      "retail6": {
+        "tasks": 20,
+        "tool_success": 18,
+        "result_success": 19,
+        "joint_success": 18,
+        "correct_calls": 49,
+        "gt_calls": 52,
+        "micro_accuracy": 0.9423076923076923,
+        "failed_task_ids": [
+          8,
+          15
+        ]
+      },
+      "retail10": {
+        "tasks": 20,
+        "tool_success": 16,
+        "result_success": 16,
+        "joint_success": 16,
+        "correct_calls": 71,
+        "gt_calls": 81,
+        "micro_accuracy": 0.8765432098765432,
+        "failed_task_ids": [
+          1,
+          4,
+          9,
+          11
+        ]
+      },
+      "kitchen4": {
+        "tasks": 18,
+        "tool_success": 15,
+        "result_success": 17,
+        "joint_success": 15,
+        "correct_calls": 59,
+        "gt_calls": 63,
+        "micro_accuracy": 0.9365079365079365,
+        "failed_task_ids": [
+          4,
+          12,
+          18
+        ]
+      },
+      "restaurant5": {
+        "tasks": 18,
+        "tool_success": 16,
+        "result_success": 17,
+        "joint_success": 16,
+        "correct_calls": 58,
+        "gt_calls": 60,
+        "micro_accuracy": 0.9666666666666667,
+        "failed_task_ids": [
+          7,
+          18
+        ]
+      },
+      "order2": {
+        "tasks": 20,
+        "tool_success": 15,
+        "result_success": 15,
+        "joint_success": 15,
+        "correct_calls": 76,
+        "gt_calls": 92,
+        "micro_accuracy": 0.8260869565217391,
+        "failed_task_ids": [
+          12,
+          16,
+          19,
+          20,
+          24
+        ]
+      }
+    },
+    "rep05": {
+      "retail6": {
+        "tasks": 20,
+        "tool_success": 18,
+        "result_success": 18,
+        "joint_success": 18,
+        "correct_calls": 47,
+        "gt_calls": 52,
+        "micro_accuracy": 0.9038461538461539,
+        "failed_task_ids": [
+          11,
+          22
+        ]
+      },
+      "retail10": {
+        "tasks": 20,
+        "tool_success": 17,
+        "result_success": 16,
+        "joint_success": 16,
+        "correct_calls": 74,
+        "gt_calls": 81,
+        "micro_accuracy": 0.9135802469135802,
+        "failed_task_ids": [
+          1,
+          4,
+          11,
+          13
+        ]
+      },
+      "kitchen4": {
+        "tasks": 18,
+        "tool_success": 16,
+        "result_success": 17,
+        "joint_success": 16,
+        "correct_calls": 59,
+        "gt_calls": 63,
+        "micro_accuracy": 0.9365079365079365,
+        "failed_task_ids": [
+          4,
+          13
+        ]
+      },
+      "restaurant5": {
+        "tasks": 18,
+        "tool_success": 17,
+        "result_success": 17,
+        "joint_success": 17,
+        "correct_calls": 59,
+        "gt_calls": 60,
+        "micro_accuracy": 0.9833333333333333,
+        "failed_task_ids": [
+          18
+        ]
+      },
+      "order2": {
+        "tasks": 20,
+        "tool_success": 13,
+        "result_success": 14,
+        "joint_success": 13,
+        "correct_calls": 70,
+        "gt_calls": 92,
+        "micro_accuracy": 0.7608695652173914,
+        "failed_task_ids": [
+          5,
+          12,
+          13,
+          16,
+          19,
+          20,
+          24
+        ]
+      }
+    }
+  },
+  "scenes": {
+    "retail6": {
+      "trials": 100,
+      "tool_success": 92,
+      "result_success": 94,
+      "joint_success": 92,
+      "correct_calls": 245,
+      "gt_calls": 260,
+      "micro_accuracy": 0.9423076923076923
+    },
+    "retail10": {
+      "trials": 100,
+      "tool_success": 77,
+      "result_success": 79,
+      "joint_success": 76,
+      "correct_calls": 355,
+      "gt_calls": 405,
+      "micro_accuracy": 0.8765432098765432
+    },
+    "kitchen4": {
+      "trials": 90,
+      "tool_success": 79,
+      "result_success": 85,
+      "joint_success": 79,
+      "correct_calls": 291,
+      "gt_calls": 315,
+      "micro_accuracy": 0.9238095238095239
+    },
+    "restaurant5": {
+      "trials": 90,
+      "tool_success": 79,
+      "result_success": 81,
+      "joint_success": 79,
+      "correct_calls": 287,
+      "gt_calls": 300,
+      "micro_accuracy": 0.9566666666666667
+    },
+    "order2": {
+      "trials": 100,
+      "tool_success": 66,
+      "result_success": 70,
+      "joint_success": 66,
+      "correct_calls": 360,
+      "gt_calls": 460,
+      "micro_accuracy": 0.782608695652174
+    }
+  },
+  "overall": {
+    "trials": 480,
+    "tool_success": 393,
+    "result_success": 409,
+    "joint_success": 392,
+    "correct_calls": 1538,
+    "gt_calls": 1740,
+    "official_weighted_micro_accuracy": 0.8945600352635377,
+    "global_call_micro_accuracy": 0.8839080459770114
+  },
+  "task_stability": {
+    "retail6": {
+      "tasks": 20,
+      "5_of_5": 15,
+      "at_least_4": 17,
+      "at_least_3": 20,
+      "at_least_2": 20,
+      "at_least_1": 20,
+      "0_of_5": 0
+    },
+    "retail10": {
+      "tasks": 20,
+      "5_of_5": 9,
+      "at_least_4": 15,
+      "at_least_3": 17,
+      "at_least_2": 17,
+      "at_least_1": 18,
+      "0_of_5": 2
+    },
+    "kitchen4": {
+      "tasks": 18,
+      "5_of_5": 13,
+      "at_least_4": 16,
+      "at_least_3": 16,
+      "at_least_2": 17,
+      "at_least_1": 17,
+      "0_of_5": 1
+    },
+    "restaurant5": {
+      "tasks": 18,
+      "5_of_5": 12,
+      "at_least_4": 16,
+      "at_least_3": 17,
+      "at_least_2": 17,
+      "at_least_1": 17,
+      "0_of_5": 1
+    },
+    "order2": {
+      "tasks": 20,
+      "5_of_5": 9,
+      "at_least_4": 13,
+      "at_least_3": 13,
+      "at_least_2": 15,
+      "at_least_1": 16,
+      "0_of_5": 4
+    },
+    "overall": {
+      "tasks": 96,
+      "5_of_5": 58,
+      "at_least_4": 77,
+      "at_least_3": 83,
+      "at_least_2": 86,
+      "at_least_1": 88,
+      "0_of_5": 8
+    }
+  }
+}

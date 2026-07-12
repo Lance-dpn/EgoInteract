@@ -1,0 +1,146 @@
+{
+  "run_id": "20260708-rebuttal-sanitized-final-210913",
+  "prompt_variant": "sanitized",
+  "repeat5": false,
+  "selected_source": "ego-link/egolink2026@2036ce572336cbf0dc0163f6c003f3973d1fa32f:code/track2/EgoBench/analysis_scripts/evaluate_interaction_test.py",
+  "selected_task_source": "official-evaluator-verified-against-frozen-final",
+  "selected_task_total": 96,
+  "gt_dir": "ego-link/egolink2026@2036ce572336cbf0dc0163f6c003f3973d1fa32f:code/track2/EgoBench/scenarios/test_GT",
+  "result_root": "results/final_evaluation/sanitized_clean",
+  "output_dir": "evaluation/final_evaluation/sanitized_clean",
+  "reps": {
+    "single": {
+      "retail6": {
+        "tasks": 20,
+        "tool_success": 18,
+        "result_success": 18,
+        "joint_success": 18,
+        "correct_calls": 46,
+        "gt_calls": 52,
+        "micro_accuracy": 0.8846153846153846,
+        "failed_task_ids": [
+          11,
+          15
+        ]
+      },
+      "retail10": {
+        "tasks": 20,
+        "tool_success": 16,
+        "result_success": 17,
+        "joint_success": 16,
+        "correct_calls": 74,
+        "gt_calls": 81,
+        "micro_accuracy": 0.9135802469135802,
+        "failed_task_ids": [
+          1,
+          4,
+          9,
+          11
+        ]
+      },
+      "kitchen4": {
+        "tasks": 18,
+        "tool_success": 16,
+        "result_success": 17,
+        "joint_success": 16,
+        "correct_calls": 60,
+        "gt_calls": 63,
+        "micro_accuracy": 0.9523809523809523,
+        "failed_task_ids": [
+          4,
+          19
+        ]
+      },
+      "restaurant5": {
+        "tasks": 18,
+        "tool_success": 14,
+        "result_success": 14,
+        "joint_success": 14,
+        "correct_calls": 48,
+        "gt_calls": 60,
+        "micro_accuracy": 0.8,
+        "failed_task_ids": [
+          12,
+          13,
+          15,
+          18
+        ]
+      },
+      "order2": {
+        "tasks": 20,
+        "tool_success": 13,
+        "result_success": 15,
+        "joint_success": 13,
+        "correct_calls": 72,
+        "gt_calls": 92,
+        "micro_accuracy": 0.782608695652174,
+        "failed_task_ids": [
+          5,
+          11,
+          12,
+          13,
+          16,
+          19,
+          20
+        ]
+      }
+    }
+  },
+  "scenes": {
+    "retail6": {
+      "trials": 20,
+      "tool_success": 18,
+      "result_success": 18,
+      "joint_success": 18,
+      "correct_calls": 46,
+      "gt_calls": 52,
+      "micro_accuracy": 0.8846153846153846
+    },
+    "retail10": {
+      "trials": 20,
+      "tool_success": 16,
+      "result_success": 17,
+      "joint_success": 16,
+      "correct_calls": 74,
+      "gt_calls": 81,
+      "micro_accuracy": 0.9135802469135802
+    },
+    "kitchen4": {
+      "trials": 18,
+      "tool_success": 16,
+      "result_success": 17,
+      "joint_success": 16,
+      "correct_calls": 60,
+      "gt_calls": 63,
+      "micro_accuracy": 0.9523809523809523
+    },
+    "restaurant5": {
+      "trials": 18,
+      "tool_success": 14,
+      "result_success": 14,
+      "joint_success": 14,
+      "correct_calls": 48,
+      "gt_calls": 60,
+      "micro_accuracy": 0.8
+    },
+    "order2": {
+      "trials": 20,
+      "tool_success": 13,
+      "result_success": 15,
+      "joint_success": 13,
+      "correct_calls": 72,
+      "gt_calls": 92,
+      "micro_accuracy": 0.782608695652174
+    }
+  },
+  "overall": {
+    "trials": 96,
+    "tool_success": 77,
+    "result_success": 81,
+    "joint_success": 77,
+    "correct_calls": 300,
+    "gt_calls": 348,
+    "official_weighted_micro_accuracy": 0.8662389967341658,
+    "global_call_micro_accuracy": 0.8620689655172413
+  }
+}

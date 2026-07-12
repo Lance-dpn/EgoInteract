@@ -30,7 +30,8 @@
       "log_files": 5,
       "task_replacement": false,
       "results": "results/final_evaluation/full_clean",
-      "logs": "logs/final_evaluation/full_clean"
+      "logs": "logs/final_evaluation/full_clean",
+      "evaluation": "evaluation/final_evaluation/full_clean"
     },
     "sanitized_clean": {
       "run_id": "20260708-rebuttal-sanitized-final-210913",
@@ -41,7 +42,8 @@
       "log_files": 5,
       "task_replacement": false,
       "results": "results/final_evaluation/sanitized_clean",
-      "logs": "logs/final_evaluation/sanitized_clean"
+      "logs": "logs/final_evaluation/sanitized_clean",
+      "evaluation": "evaluation/final_evaluation/sanitized_clean"
     },
     "full_repeat5": {
       "run_id": "20260709-rebuttal-full-repeat5-102202",
@@ -52,7 +54,8 @@
       "log_files": 25,
       "task_replacement": false,
       "results": "results/final_evaluation/full_repeat5",
-      "logs": "logs/final_evaluation/full_repeat5"
+      "logs": "logs/final_evaluation/full_repeat5",
+      "evaluation": "evaluation/final_evaluation/full_repeat5"
     },
     "sanitized_repeat5": {
       "run_id": "20260709-rebuttal-sanitized-repeat5-003632",
@@ -63,7 +66,8 @@
       "log_files": 25,
       "task_replacement": false,
       "results": "results/final_evaluation/sanitized_repeat5",
-      "logs": "logs/final_evaluation/sanitized_repeat5"
+      "logs": "logs/final_evaluation/sanitized_repeat5",
+      "evaluation": "evaluation/final_evaluation/sanitized_repeat5"
     }
   },
   "resume_rule": {
@@ -80,8 +84,10 @@
       "necessary code and launch scripts",
       "results/final_evaluation",
       "logs/final_evaluation",
+      "evaluation/final_evaluation",
       "docs/reproducibility"
     ],
-    "generated_evaluation_outputs_committed": false
+    "generated_evaluation_outputs_committed": true,
+    "committed_evaluation_scope": "compact summaries and task-probability CSVs only"
   }
 }

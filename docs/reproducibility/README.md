@@ -6,12 +6,14 @@ derived evaluation reports:
 
 - `results/final_evaluation/`: original task result JSON files.
 - `logs/final_evaluation/`: original execution logs.
+- `evaluation/final_evaluation/`: compact official-GT-aligned reports.
 - `experiments/gpt55_frame_service_runner/`: agent and launch code.
 - `analysis_scripts/evaluate_official_gt_aligned.py`: alignment wrapper around
   the unmodified official evaluator.
 
-Generated `evaluation/` outputs are intentionally not committed. They can be
-reproduced from the released results with the command below.
+The compact summaries and task-probability CSVs are committed. Generated
+`aligned_results`, `single`, and `rep*` evaluation intermediates are omitted and
+can be reproduced from the released results with the command below.
 
 The four released groups are Full clean, Sanitized clean, Full repeat5, and
 Sanitized repeat5. No failed-task diagnostic reruns are included.
@@ -59,9 +61,10 @@ python analysis_scripts/evaluate_official_gt_aligned.py \
   --output-dir evaluation/final_evaluation/full_clean
 ```
 
-Add `--repeat5` for a repeat group. The published summaries were generated from
-the original JSON files using this procedure. Generated `aligned_results`
-directories are reproducible intermediates and are not stored in the repository.
+Add `--repeat5` for a repeat group. The published summaries under
+`evaluation/final_evaluation/` were generated from the original JSON files using
+this procedure. Generated aligned/per-scene directories are reproducible
+intermediates and are not stored in the repository.
 
 The `Micro` column follows the official evaluator aggregation: each scene's
 call-level micro accuracy is weighted by that scene's evaluated task count. The
